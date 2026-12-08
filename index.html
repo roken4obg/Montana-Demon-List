@@ -78,6 +78,100 @@
     html.light .hover\:bg-gray-800:hover {
       background-color: #cbd5e1 !important;
     }
+
+    /* Snowfall is independent from the Christmas color theme. */
+    /* Small, recognizable six-armed snowflakes: same subtle scale/density as the old dots.
+       The isolated negative layer keeps them behind every page element, including level cards. */
+    body { isolation: isolate; }
+    body::before {
+      content: ""; position: fixed; inset: -120px 0 0; z-index: -1;
+      pointer-events: none; opacity: .52;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='300' viewBox='0 0 520 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.05' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(40 60)'%3E%3Cpath d='M0 -3.2V3.2M-2.8 -1.6L2.8 1.6M-2.8 1.6L2.8 -1.6M0 -3.2l-1.1 1.1m1.1-1.1l1.1 1.1M0 3.2l-1.1-1.1m1.1 1.1l1.1-1.1M-2.8 -1.6l1.5 .1m-1.5-.1l.5 1.4M2.8 1.6l-1.5-.1m1.5.1l-.5-1.4M-2.8 1.6l1.5-.1m-1.5.1l.5-1.4M2.8-1.6l-1.5.1m1.5-.1l-.5 1.4'/%3E%3C/g%3E%3Cg transform='translate(120 180) scale(.8)'%3E%3Cpath d='M0 -3.2V3.2M-2.8 -1.6L2.8 1.6M-2.8 1.6L2.8 -1.6M0 -3.2l-1.1 1.1m1.1-1.1l1.1 1.1M0 3.2l-1.1-1.1m1.1 1.1l1.1-1.1M-2.8 -1.6l1.5 .1m-1.5-.1l.5 1.4M2.8 1.6l-1.5-.1m1.5.1l-.5-1.4M-2.8 1.6l1.5-.1m-1.5.1l.5-1.4M2.8-1.6l-1.5.1m1.5-.1l-.5 1.4'/%3E%3C/g%3E%3Cg transform='translate(220 90) scale(.75)'%3E%3Cpath d='M0 -3.2V3.2M-2.8 -1.6L2.8 1.6M-2.8 1.6L2.8 -1.6M0 -3.2l-1.1 1.1m1.1-1.1l1.1 1.1M0 3.2l-1.1-1.1m1.1 1.1l1.1-1.1M-2.8 -1.6l1.5 .1m-1.5-.1l.5 1.4M2.8 1.6l-1.5-.1m1.5.1l-.5-1.4M-2.8 1.6l1.5-.1m-1.5.1l.5-1.4M2.8-1.6l-1.5.1m1.5-.1l-.5 1.4'/%3E%3C/g%3E%3Cg transform='translate(330 230)'%3E%3Cpath d='M0 -3.2V3.2M-2.8 -1.6L2.8 1.6M-2.8 1.6L2.8 -1.6M0 -3.2l-1.1 1.1m1.1-1.1l1.1 1.1M0 3.2l-1.1-1.1m1.1 1.1l1.1-1.1M-2.8 -1.6l1.5 .1m-1.5-.1l.5 1.4M2.8 1.6l-1.5-.1m1.5.1l-.5-1.4M-2.8 1.6l1.5-.1m-1.5.1l.5-1.4M2.8-1.6l-1.5.1m1.5-.1l-.5 1.4'/%3E%3C/g%3E%3Cg transform='translate(470 130) scale(.8)'%3E%3Cpath d='M0 -3.2V3.2M-2.8 -1.6L2.8 1.6M-2.8 1.6L2.8 -1.6M0 -3.2l-1.1 1.1m1.1-1.1l1.1 1.1M0 3.2l-1.1-1.1m1.1 1.1l1.1-1.1M-2.8 -1.6l1.5 .1m-1.5-.1l.5 1.4M2.8 1.6l-1.5-.1m1.5.1l-.5-1.4M-2.8 1.6l1.5-.1m-1.5.1l.5-1.4M2.8-1.6l-1.5.1m1.5-.1l-.5 1.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-size: 520px 300px; animation: christmas-snow 18s linear infinite;
+    }
+    @keyframes christmas-snow { from { transform: translateY(0); } to { transform: translateY(300px); } }
+  </style>
+  <style id="christmasThemeStyles">
+    /* Christmas season theme — original layout and functionality preserved. */
+    body { background-image: radial-gradient(ellipse at 50% -20%, rgba(22,101,52,.22), transparent 55%); }
+    header.bg-cyber-card {
+      background: linear-gradient(110deg,#10251c 0%,#171b20 48%,#35151b 100%) !important;
+      border-bottom: 2px solid #b91c1c !important; box-shadow: 0 4px 24px rgba(153,27,27,.16);
+    }
+    .level-card-gradient { background: linear-gradient(135deg,#17251e 0%,#24352b 48%,#3b171d 100%); }
+    .text-blue-400 { color: #fbbf24 !important; }
+    .bg-blue-600 { background-color: #b91c1c !important; }
+    .hover\:bg-blue-700:hover { background-color: #991b1b !important; }
+    .border-cyber-border { border-color: #3b4540 !important; }
+    html.light body { background-image: radial-gradient(ellipse at 50% -20%,rgba(22,101,52,.10),transparent 60%); }
+    html.light header.bg-cyber-card { background: linear-gradient(110deg,#e8f5eb 0%,#fff 48%,#fff0f0 100%) !important; }
+    html.light .level-card-gradient { background: linear-gradient(135deg,#e8f5eb 0%,#f5faf5 50%,#fff0f0 100%); }
+
+    /* Brighter Christmas palette: stronger evergreen, cranberry red and gold. */
+    body {
+      background-color: #071b12 !important;
+      background-image: radial-gradient(ellipse at 12% 0%,rgba(22,163,74,.30),transparent 42%),
+                        radial-gradient(ellipse at 88% 12%,rgba(220,38,38,.22),transparent 40%),
+                        linear-gradient(145deg,#071b12 0%,#101b16 48%,#210d12 100%) !important;
+    }
+    body::before { opacity: .62; }
+    header.bg-cyber-card {
+      background: linear-gradient(100deg,#064e2b 0%,#0d281b 42%,#7f1020 100%) !important;
+      border-bottom: 3px solid #facc15 !important;
+      box-shadow: 0 5px 28px rgba(220,38,38,.30), 0 2px 18px rgba(22,163,74,.24) !important;
+    }
+    h1, h2, h3 { text-shadow: 0 1px 12px rgba(250,204,21,.14); }
+    .level-card-gradient {
+      background: linear-gradient(130deg,#064e2b 0%,#123b27 42%,#651323 100%) !important;
+      border: 1px solid rgba(250,204,21,.48) !important;
+      box-shadow: 0 5px 18px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.06);
+    }
+    .bg-cyber-card, .bg-gray-900 {
+      border-color: rgba(34,197,94,.32);
+    }
+    .border-cyber-border { border-color: #267447 !important; }
+    .text-blue-400, .text-amber-400 { color: #facc15 !important; }
+    .bg-blue-600 { background: linear-gradient(135deg,#b91c1c,#e11d48) !important; }
+    .hover\:bg-blue-700:hover { background: #991b1b !important; }
+    button.bg-gray-800, a.bg-gray-800 {
+      background: linear-gradient(135deg,#14532d,#166534) !important;
+      border-color: #3a9b5e !important;
+    }
+    button.bg-gray-800:hover, a.bg-gray-800:hover { background: linear-gradient(135deg,#166534,#991b1b) !important; }
+    input, textarea, select {
+      border-color: #34764d !important;
+      accent-color: #dc2626;
+    }
+    html.light body {
+      background-color: #f0fff4 !important;
+      background-image: radial-gradient(ellipse at 10% 0%,rgba(22,163,74,.18),transparent 44%),
+                        radial-gradient(ellipse at 90% 12%,rgba(220,38,38,.14),transparent 42%),
+                        linear-gradient(145deg,#f0fff4 0%,#fff 52%,#fff1f2 100%) !important;
+    }
+    html.light header.bg-cyber-card {
+      background: linear-gradient(100deg,#bbf7d0 0%,#f0fdf4 44%,#fecdd3 100%) !important;
+      border-bottom-color: #dc2626 !important;
+      box-shadow: 0 5px 22px rgba(185,28,28,.15) !important;
+    }
+    html.light .level-card-gradient {
+      background: linear-gradient(130deg,#bbf7d0 0%,#f0fdf4 48%,#fecdd3 100%) !important;
+      border: 1px solid #d4a017 !important;
+    }
+    html.light .border-cyber-border { border-color: #86c99b !important; }
+    html.light button.bg-gray-800, html.light a.bg-gray-800 {
+      background: linear-gradient(135deg,#dcfce7,#fee2e2) !important;
+      border-color: #86c99b !important;
+      color: #14532d !important;
+    }
+    @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+  </style>
+  <style>
+    body.snow-disabled::before { display: none !important; }
+    /* Keep the dark/light switch available normally, but hide it during Christmas Mode. */
+    body.christmas-mode #themeToggleButton { display: none !important; }
+    #snowToggleButton[hidden] { display: none !important; }
+    /* Christmas Mode is only shown while Dark Mode is active. */
+    html.light #christmasModeButton { display: none !important; }
   </style>
 </head>
 <body class="bg-cyber-bg text-gray-100 min-h-screen flex flex-col font-sans antialiased">
@@ -91,7 +185,7 @@
         </div>
         <div>
           <h1 class="text-xl font-bold tracking-tight uppercase">Montana Demon List</h1>
-          <p class="text-xs text-gray-400">Official Ranking & Verification Hub</p>
+          <p class="text-xs text-gray-400">Official Ranking &amp; Verification Hub <span class="ml-1 text-amber-400">❄ Merry Christmas!</span></p>
         </div>
       </div>
 
@@ -104,7 +198,13 @@
           <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.54 5.03A16.9 16.9 0 0 0 15.42 3.7l-.5 1.02a15.4 15.4 0 0 0-5.84 0l-.5-1.02a16.9 16.9 0 0 0-4.12 1.33C1.84 8.8 1.14 12.5 1.49 16.15a16.8 16.8 0 0 0 5.05 2.57l1.22-1.67c-.67-.25-1.31-.55-1.91-.91l.47-.36c3.68 1.7 7.67 1.7 11.31 0l.47.36c-.6.36-1.24.66-1.91.91l1.22 1.67a16.8 16.8 0 0 0 5.05-2.57c.41-4.24-.7-7.9-2.92-11.12ZM8.69 14.36c-1.08 0-1.97-.98-1.97-2.19 0-1.2.87-2.19 1.97-2.19s1.98.98 1.97 2.19c0 1.21-.87 2.19-1.97 2.19Zm6.62 0c-1.08 0-1.97-.98-1.97-2.19 0-1.2.87-2.19 1.97-2.19s1.98.98 1.97 2.19c0 1.21-.87 2.19-1.97 2.19Z"/></svg>
           <span>Discord</span>
         </a>
-        <button onclick="toggleTheme()" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-sm font-medium rounded border border-cyber-border transition flex items-center gap-1.5">
+        <button id="snowToggleButton" onclick="toggleSnowflakes()" aria-pressed="true" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-sm font-medium rounded border border-cyber-border transition flex items-center gap-1.5">
+          <span aria-hidden="true">❄️</span><span id="snowToggleLabel">Snow: On</span>
+        </button>
+        <button id="christmasModeButton" onclick="toggleChristmasMode()" aria-pressed="true" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-sm font-medium rounded border border-cyber-border transition flex items-center gap-1.5">
+          <span aria-hidden="true">🎄</span><span id="christmasModeLabel">Christmas Mode: On</span>
+        </button>
+        <button id="themeToggleButton" onclick="toggleTheme()" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-sm font-medium rounded border border-cyber-border transition flex items-center gap-1.5">
           <span id="themeIcon" class="text-blue-400" aria-hidden="true"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"/></svg></span>
           <span id="themeIndicator">Dark</span>
         </button>
@@ -318,8 +418,6 @@
       <input id="loginEmail" type="email" placeholder="Email" class="w-full bg-gray-900 border border-cyber-border p-2.5 rounded text-sm focus:outline-none focus:border-blue-500">
       <input id="loginPassword" type="password" placeholder="Password" class="w-full bg-gray-900 border border-cyber-border p-2.5 rounded text-sm focus:outline-none focus:border-blue-500">
       <button onclick="loginAccount()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded">Login</button>
-      <div class="flex items-center gap-3 text-xs text-gray-500"><span class="h-px bg-gray-700 flex-1"></span>OR<span class="h-px bg-gray-700 flex-1"></span></div>
-      <button onclick="signInWithDiscord()" class="w-full py-2.5 bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold rounded flex items-center justify-center gap-2"><span>◉</span> Continue with Discord</button>
       <p class="text-xs text-center text-gray-400">Don't have an account? <button onclick="switchToSignup()" class="text-blue-400 hover:underline">Create one</button></p>
     </div>
   </div>
@@ -334,8 +432,6 @@
       <input id="signupEmail" type="email" placeholder="Email" class="w-full bg-gray-900 border border-cyber-border p-2.5 rounded text-sm focus:outline-none focus:border-blue-500">
       <input id="signupPassword" type="password" minlength="6" placeholder="Password (6+ characters)" class="w-full bg-gray-900 border border-cyber-border p-2.5 rounded text-sm focus:outline-none focus:border-blue-500">
       <button onclick="signupAccount()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded">Create Account</button>
-      <div class="flex items-center gap-3 text-xs text-gray-500"><span class="h-px bg-gray-700 flex-1"></span>OR<span class="h-px bg-gray-700 flex-1"></span></div>
-      <button onclick="signInWithDiscord()" class="w-full py-2.5 bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold rounded flex items-center justify-center gap-2"><span>◉</span> Sign up with Discord</button>
       <p class="text-xs text-center text-gray-400">Already have an account? <button onclick="switchToLogin()" class="text-blue-400 hover:underline">Login</button></p>
     </div>
   </div>
@@ -718,17 +814,6 @@
     function switchToSignup() { openSignupModal(); }
     function switchToLogin() { openLoginModal(); }
 
-    // Discord OAuth: first-time visitors are automatically registered as Supabase users;
-    // returning visitors are signed back into the same Discord-linked account.
-    async function signInWithDiscord() {
-      const redirectTo = `${window.location.origin}${window.location.pathname}`;
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: 'discord',
-        options: { scopes: 'identify', redirectTo }
-      });
-      if (error) alert(`Could not continue with Discord: ${error.message}`);
-    }
-
     async function signupAccount() {
       const username = document.getElementById('signupUsername').value.trim();
       const email = document.getElementById('signupEmail').value.trim();
@@ -802,7 +887,7 @@
       if (!avatarUrl && discordId && info.avatar) avatarUrl = `https://cdn.discordapp.com/avatars/${discordId}/${info.avatar}.png?size=128`;
       if (!discordId) return;
       const patch = { discord_id: discordId, discord_username: discordUsername, discord_avatar_url: avatarUrl || null };
-      const profileRow = { id: user.id, username: currentProfile?.username || user.user_metadata?.username || discordUsername || user.email?.split('@')[0] || 'User', ...patch };
+      const profileRow = { id: user.id, username: currentProfile?.username || user.user_metadata?.username || user.email?.split('@')[0] || 'User', ...patch };
       const { data, error } = await supabaseClient.from('profiles').upsert(profileRow, { onConflict: 'id' }).select('*').single();
       if (error) throw error;
       currentProfile = { ...(currentProfile || {}), ...(data || profileRow) };
@@ -866,6 +951,7 @@
         document.getElementById('themeIndicator').innerText = "Dark";
         document.getElementById('themeIcon').innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"/></svg>';
       }
+      syncSeasonalControls();
     }
 
     function toggleGuidelines() {
@@ -1563,6 +1649,63 @@
     }
   
     document.addEventListener('DOMContentLoaded', () => { initAuth(); });
+</script>
+<script>
+  function isDarkMode() { return document.documentElement.classList.contains('dark'); }
+  function christmasPreferenceOn() {
+    try { return localStorage.getItem('mdl-christmas-mode') !== 'off'; } catch (_) { return true; }
+  }
+  function snowPreferenceOn() {
+    try { return localStorage.getItem('mdl-snowflakes') !== 'off'; } catch (_) { return true; }
+  }
+  function syncSeasonalControls() {
+    const christmasOn = christmasPreferenceOn();
+    // Christmas styling is designed for the dark theme. Keep the visitor's
+    // previous theme saved so it can be restored when Christmas Mode is off.
+    if (christmasOn && !isDarkMode()) toggleTheme();
+    const christmasButton = document.getElementById('christmasModeButton');
+    const snowButton = document.getElementById('snowToggleButton');
+    const themeStyles = document.getElementById('christmasThemeStyles');
+    // Hide the Christmas Mode control entirely in Light Mode.
+    christmasButton.hidden = !isDarkMode();
+    christmasButton.style.setProperty('display', isDarkMode() ? 'inline-flex' : 'none', 'important');
+    snowButton.hidden = !christmasOn;
+    themeStyles.disabled = !christmasOn;
+    document.body.classList.toggle('christmas-mode', christmasOn);
+    document.body.classList.toggle('snow-disabled', !(christmasOn && snowPreferenceOn()));
+    document.getElementById('christmasModeLabel').textContent = `Christmas Mode: ${christmasOn ? 'On' : 'Off'}`;
+    christmasButton.setAttribute('aria-pressed', String(christmasOn));
+    document.getElementById('snowToggleLabel').textContent = `Snow: ${snowPreferenceOn() ? 'On' : 'Off'}`;
+    snowButton.setAttribute('aria-pressed', String(christmasOn && snowPreferenceOn()));
+  }
+  function toggleSnowflakes() {
+    try { localStorage.setItem('mdl-snowflakes', snowPreferenceOn() ? 'off' : 'on'); } catch (_) {}
+    syncSeasonalControls();
+  }
+  function toggleChristmasMode() {
+    const turningOn = !christmasPreferenceOn();
+    // Prevent enabling Christmas Mode from Light Mode, even if called directly.
+    if (turningOn && !isDarkMode()) return;
+    try {
+      if (turningOn) {
+        localStorage.setItem('mdl-theme-before-christmas', isDarkMode() ? 'dark' : 'light');
+        localStorage.setItem('mdl-christmas-mode', 'on');
+      } else {
+        localStorage.setItem('mdl-christmas-mode', 'off');
+      }
+    } catch (_) {}
+    if (!turningOn) {
+      let previousTheme = 'dark';
+      try { previousTheme = localStorage.getItem('mdl-theme-before-christmas') || 'dark'; } catch (_) {}
+      if (previousTheme === 'light' && isDarkMode()) toggleTheme();
+    }
+    syncSeasonalControls();
+  }
+  (function restoreSeasonalPreferences() {
+    // Always start with Christmas Mode off when the page is loaded.
+    try { localStorage.setItem('mdl-christmas-mode', 'off'); } catch (_) {}
+    syncSeasonalControls();
+  })();
 </script>
 </body>
 </html>
